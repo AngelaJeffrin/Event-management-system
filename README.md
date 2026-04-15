@@ -1,89 +1,93 @@
-Secure Event Management System
+# Event Management System - Secure Web Development Project
 
-A Flask-based web application for managing events with role-based access control, demonstrating secure coding practices by comparing vulnerable vs fixed code.
+**Author:** [Your Name] | **Student ID:** [Your ID] | **Course:** MSc in Cybersecurity, NCI | **Module:** Secure Web Development
 
-1. Project Overview
+---
 
-This project demonstrates **5 critical web vulnerabilities** and their fixes through two separate Git branches:
+## Project Overview
+
+This is a secure web application for managing events with role-based access control. The project demonstrates 5 critical security vulnerabilities and their fixes across two Git branches. Built with Flask (Python), MySQL database, and bcrypt for password hashing.
+
+**GitHub Repository:** https://github.com/YOUR_USERNAME/event-management-system
 
 | Branch | Purpose | Security Status |
 |--------|---------|-----------------|
-| [`main`](https://github.com/YOUR_USERNAME/event-management-system/tree/main) | Production-ready secure code | ✅ **All vulnerabilities fixed** |
-| [`Vulnerable-code`](https://github.com/YOUR_USERNAME/event-management-system/tree/Vulnerable-code) | Educational demonstration | ❌ **Contains 5 intentional vulnerabilities** |
-
- 2.Why Two Branches?
-
-This project is designed for **security education and assessment**. By comparing the two branches, you can:
-- Understand how each vulnerability works
-- See exactly how to fix each vulnerability
-- Test exploitation techniques safely
-- Learn secure coding practices
+| **main** | Production-ready secure code | ✅ All 5 vulnerabilities fixed |
+| **Vulnerable-code** | Educational demonstration | ❌ Contains intentional security flaws |
 
 ---
 
-3. Features
-Functional Features
-- **User Registration & Authentication** – Sign up and login securely
-- **Three User Roles** – Admin, Organizer, Regular User
-- **Event Management** – Create, read, update, delete events
-- **Booking System** – Book and cancel event registrations
-- **User Management** – Admin can change user roles
-- **Role-Based Access** – Different permissions for each role
+## Features & User Roles
 
-Security Features (main branch)
-- ✅ SQL Injection prevention (parameterized queries)
-- ✅ bcrypt password hashing with salt
-- ✅ Role-based access control (`@role_required`)
-- ✅ CSRF protection (Flask-WTF tokens)
-- ✅ Session fixation prevention (`session.clear()`)
-- ✅ XSS prevention (Jinja2 auto-escaping)
-- ✅ Input validation
-- ✅ Generic error messages (no information leakage)
+The application supports full CRUD operations (Create, Read, Update, Delete) for events with three distinct user roles:
+
+| Role | Permissions |
+|------|-------------|
+| **Admin** | Full control: create/delete any event, manage all users, change roles |
+| **Organizer** | Create events, manage own events, view bookings for their events |
+| **Regular User** | Browse events, book events, cancel own bookings |
+
+**Default Login Credentials (both branches):**
+- Admin: `admin` / `admin123`
+- Organizer: `organizer1` / `organizer123`
+- User: `user1` / `user123`
 
 ---
 
-4. The 5 Vulnerabilities (Present in Vulnerable-code branch)
+## The 5 Vulnerabilities (Vulnerable-code Branch Only)
 
-| # | Vulnerability | Description | Impact |
-|---|---------------|-------------|--------|
-| **1** | **SQL Injection** | String concatenation in database queries | Attackers can bypass login, view/delete all data |
-| **2** | **Weak Password Hashing** | MD5 hashing (no salt, cryptographically broken) | Passwords can be cracked quickly if database breached |
-| **3** | **Broken Access Control** | No role verification | Any user can access admin functions |
-| **4** | **Missing CSRF Protection** | No tokens on forms | Cross-site request forgery attacks possible |
-| **5** | **Session Fixation** | No session regeneration on login | Attackers can hijack user sessions |
-
-5. How to Test These Vulnerabilities
-
-| Vulnerability | Test on Vulnerable-code branch | Expected Result |
-|---------------|-------------------------------|-----------------|
-| SQL Injection | Login with username: `' OR '1'='1' --` | Login bypassed |
-| Broken Access | Login as user, go to `/admin/users` | Access granted (should be denied) |
-| Session Fixation | Check session ID before/after login | Same session ID |
+| # | Vulnerability | Vulnerable Code | Impact |
+|---|---------------|-----------------|--------|
+| 1 | **SQL Injection** | String concatenation: `f"SELECT ... WHERE name='{username}'"` | Login bypass, data theft |
+| 2 | **Weak Password Hashing** | MD5: `hashlib.md5(password).hexdigest()` | Passwords easily cracked |
+| 3 | **Broken Access Control** | No role verification: `@login_required` only | Any user can access admin |
+| 4 | **Missing CSRF** | No tokens in forms | Cross-site request forgery |
+| 5 | **Session Fixation** | No `session.clear()` before login | Session hijacking |
 
 ---
 
-6. Technology Stack
+## Security Fixes Implemented (main Branch)
 
-| Component | Technology | Security Purpose |
-|-----------|------------|------------------|
-| **Backend** | Flask 3.1.3 | Lightweight web framework |
-| **Database** | MySQL 8.0 | Relational database with ACID compliance |
-| **Password Hashing** | bcrypt 5.0.0 (main) / MD5 (vulnerable) | Strong vs weak hashing comparison |
-| **CSRF Protection** | Flask-WTF (main) / None (vulnerable) | Token-based request validation |
-| **Template Engine** | Jinja2 | Auto-escaping prevents XSS |
-| **SAST Tool** | Bandit | Static application security testing |
+| Vulnerability | Fix Applied | Code Example |
+|---------------|-------------|---------------|
+| SQL Injection | Parameterized queries | `cursor.execute("... WHERE name=%s", (username,))` |
+| Weak Passwords | bcrypt with salt | `bcrypt.hashpw(password.encode(), bcrypt.gensalt())` |
+| Broken Access | Role decorator | `@role_required(['admin'])` |
+| Missing CSRF | Flask-WTF tokens | `{{ csrf_token() }}` in all POST forms |
+| Session Fixation | Regenerate session | `session.clear()` before setting user ID |
 
 ---
 
-7. Installation
+## Technology Stack & Justification
 
-### Prerequisites
-- Python 3.8+
-- MySQL 8.0
-- Git
+| Component | Technology | Security Rationale |
+|-----------|------------|-------------------|
+| Backend | Flask 3.1.3 | Built-in session management, CSRF support |
+| Database | MySQL 8.0 | ACID compliance, prepared statement support |
+| Password Hashing | bcrypt 5.0.0 | Adaptive algorithm, salt included, slow by design |
+| CSRF Protection | Flask-WTF | Token-based request validation |
+| SAST Testing | Bandit | Python-specific security scanning |
 
-### Step 1: Clone the Repository
+---
+
+## Installation & Setup
 
 ```bash
+# Clone the repository
 git clone https://github.com/YOUR_USERNAME/event-management-system.git
 cd event-management-system
+
+# For secure version (recommended)
+git checkout main
+
+# For vulnerable version (educational only)
+git checkout Vulnerable-code
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Setup database (MySQL must be running)
+python setup_db.py
+
+# Run the application
+python app.py
