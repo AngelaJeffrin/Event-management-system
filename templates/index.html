@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card" style="text-align: center;">
+    <h1>Welcome to Event Management System</h1>
+    <p style="margin: 1rem 0;">Manage events, book tickets, and track your schedule!</p>
+    
+    {% if not session.user_id %}
+        <a href="{{ url_for('login') }}" class="btn">Login</a>
+        <a href="{{ url_for('register') }}" class="btn btn-success">Register</a>
+    {% else %}
+        <a href="{{ url_for('dashboard') }}" class="btn">Go to Dashboard</a>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Features</h2>
+    <ul style="margin-top: 1rem; margin-left: 1.5rem;">
+        <li>📅 Browse and book events</li>
+        <li>👥 Three user roles: Admin, Organizer, User</li>
+        <li>🔒 Secure authentication with password hashing</li>
+        <li>✅ SQL injection protection</li>
+        <li>🛡️ Role-based access control</li>
+    </ul>
+</div>
+{% endblock %}

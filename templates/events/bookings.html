@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>
+    {% if session.role == 'organizer' %}
+        Event Bookings
+    {% else %}
+        My Bookings
+    {% endif %}
+</h1>
+
+<div class="card">
+    {% if bookings %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Event</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Location</th>
+                    {% if session.role == 'organizer' %}
+                        <th>Booked By</th>
+                    {% endif %}
+                    <th>Booking Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>{{ booking.event_title }}</td>
+                    <td>{{ booking.date }}</td>
+                    <td>{{ booking.time }}</td>
+                    <td>{{ booking.location if booking.location else 'N/A' }}</td>
+                    {% if session.role == 'organizer' %}
+                        <td>{{ booking.user_name }}</td>
+                    {% endif %}
+                    <td>{{ booking.booking_date.strftime('%Y-%m-%d %H:%M') if booking.booking_date else 'N/A' }}</td>
+                    <td>
+                        <a href="{{ url_for('cancel_booking', booking_id=booking.id) }}" class="btn btn-danger" style="padding: 0.25rem 0.5rem;" onclick="return confirm('Cancel this booking?')">Cancel</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No bookings found.</p>
+    {% endif %}
+</div>
+{% endblock %}

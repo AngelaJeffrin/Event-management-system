@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+security_report.html
+
+# Environment variables (if any)
+.env
+*.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Flask
+instance/
+.watchdog/

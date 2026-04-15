@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Dashboard</h1>
+<p>Welcome, {{ session.username }}!</p>
+
+<div class="card">
+    <h3>Your Role: 
+        <span class="role-badge 
+            {% if role == 'admin' %}role-admin
+            {% elif role == 'organizer' %}role-organizer
+            {% else %}role-user{% endif %}">
+            {{ role }}
+        </span>
+    </h3>
+</div>
+
+<div class="card">
+    <h3>Quick Actions</h3>
+    <ul style="margin-top: 1rem; margin-left: 1.5rem;">
+        <li><a href="{{ url_for('list_events') }}">View All Events</a></li>
+        
+        {% if role in ['organizer', 'admin'] %}
+            <li><a href="{{ url_for('create_event') }}">Create New Event</a></li>
+        {% endif %}
+        
+        {% if role == 'user' %}
+            <li><a href="{{ url_for('my_bookings') }}">View My Bookings</a></li>
+        {% endif %}
+        
+        {% if role == 'organizer' %}
+            <li><a href="{{ url_for('my_bookings') }}">View Event Bookings</a></li>
+        {% endif %}
+        
+        {% if role == 'admin' %}
+            <li><a href="{{ url_for('manage_users') }}">Manage Users</a></li>
+        {% endif %}
+    </ul>
+</div>
+{% endblock %}

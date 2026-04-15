@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2>Create New Event</h2>
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div>
+            <label>Event Title:</label>
+            <input type="text" name="title" required>
+        </div>
+        <div>
+            <label>Description:</label>
+            <textarea name="description" rows="4"></textarea>
+        </div>
+        <div>
+            <label>Date:</label>
+            <input type="date" name="date" required>
+        </div>
+        <div>
+            <label>Time:</label>
+            <input type="time" name="time" required>
+        </div>
+        <div>
+            <label>Location:</label>
+            <input type="text" name="location" required>
+        </div>
+        <div>
+            <label>Maximum Capacity:</label>
+            <input type="number" name="max_capacity" min="1" required>
+        </div>
+        <button type="submit" class="btn btn-success">Create Event</button>
+        <a href="{{ url_for('list_events') }}" class="btn" style="background: #6c757d;">Cancel</a>
+    </form>
+    
+    {% if session.role == 'admin' %}
+        <div style="margin-top: 1rem; padding: 0.5rem; background: #d1ecf1; border-radius: 4px;">
+            <small>ℹ️ As admin, your events will be automatically approved.</small>
+        </div>
+    {% else %}
+        <div style="margin-top: 1rem; padding: 0.5rem; background: #fff3cd; border-radius: 4px;">
+            <small>⚠️ Your event will be pending until approved by an admin.</small>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Events</h1>
+
+{% if session.role in ['organizer', 'admin'] %}
+    <a href="{{ url_for('create_event') }}" class="btn" style="margin-bottom: 1rem;">+ Create New Event</a>
+{% endif %}
+
+<div class="card">
+    {% if events %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Location</th>
+                    <th>Capacity</th>
+                    <th>Status</th>
+                    <th>Organizer</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for event in events %}
+                <tr>
+                    <td>{{ event.title }}</td>
+                    <td>{{ event.date }}</td>
+                    <td>{{ event.time }}</td>
+                    <td>{{ event.location }}</td>
+                    <td>{{ event.current_bookings }} / {{ event.max_capacity }}</td>
+                    <td>
+                        <span class="role-badge 
+                            {% if event.status == 'approved' %}role-user
+                            {% elif event.status == 'pending' %}role-organizer
+                            {% else %}role-admin{% endif %}">
+                            {{ event.status }}
+                        </span>
+                    </td>
+                    <td>{{ event.organizer_name }}</td>
+                    <td>
+                        {% if session.role == 'user' and event.status == 'approved' %}
+                            <a href="{{ url_for('book_event', event_id=event.id) }}" class="btn btn-success" style="padding: 0.25rem 0.5rem;">Book</a>
+                        {% elif session.role == 'organizer' and event.organizer_id == session.user_id %}
+                            <span style="color: #666;">Your Event</span>
+                        {% elif session.role == 'admin' %}
+                            <span style="color: #666;">Admin Access</span>
+                        {% else %}
+                            <span style="color: #999;">Not Available</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No events found.</p>
+    {% endif %}
+</div>
+{% endblock %}
