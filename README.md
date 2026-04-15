@@ -1,6 +1,6 @@
 # Event Management System - Secure Web Development Project
 
-**Author:** [Your Name] | **Student ID:** [Your ID] | **Course:** MSc in Cybersecurity, NCI | **Module:** Secure Web Development
+**Author:** Angela Jeffrin | **Student ID: 25127624  | **Course:** MSc in Cybersecurity, NCI | **Module:** Secure Web Development
 
 ---
 
