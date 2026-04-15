@@ -1,8 +1,8 @@
-# 🔐 Secure Event Management System
+Secure Event Management System
 
 A Flask-based web application for managing events with role-based access control, demonstrating secure coding practices by comparing vulnerable vs fixed code.
 
-## 📋 Project Overview
+1. Project Overview
 
 This project demonstrates **5 critical web vulnerabilities** and their fixes through two separate Git branches:
 
@@ -11,7 +11,7 @@ This project demonstrates **5 critical web vulnerabilities** and their fixes thr
 | [`main`](https://github.com/YOUR_USERNAME/event-management-system/tree/main) | Production-ready secure code | ✅ **All vulnerabilities fixed** |
 | [`Vulnerable-code`](https://github.com/YOUR_USERNAME/event-management-system/tree/Vulnerable-code) | Educational demonstration | ❌ **Contains 5 intentional vulnerabilities** |
 
-### Why Two Branches?
+ 2.Why Two Branches?
 
 This project is designed for **security education and assessment**. By comparing the two branches, you can:
 - Understand how each vulnerability works
@@ -21,9 +21,8 @@ This project is designed for **security education and assessment**. By comparing
 
 ---
 
-## 🚀 Features
-
-### Functional Features
+3. Features
+Functional Features
 - **User Registration & Authentication** – Sign up and login securely
 - **Three User Roles** – Admin, Organizer, Regular User
 - **Event Management** – Create, read, update, delete events
@@ -31,7 +30,7 @@ This project is designed for **security education and assessment**. By comparing
 - **User Management** – Admin can change user roles
 - **Role-Based Access** – Different permissions for each role
 
-### Security Features (main branch)
+Security Features (main branch)
 - ✅ SQL Injection prevention (parameterized queries)
 - ✅ bcrypt password hashing with salt
 - ✅ Role-based access control (`@role_required`)
@@ -43,7 +42,7 @@ This project is designed for **security education and assessment**. By comparing
 
 ---
 
-## 🎯 The 5 Vulnerabilities (Present in Vulnerable-code branch)
+4. The 5 Vulnerabilities (Present in Vulnerable-code branch)
 
 | # | Vulnerability | Description | Impact |
 |---|---------------|-------------|--------|
@@ -53,7 +52,7 @@ This project is designed for **security education and assessment**. By comparing
 | **4** | **Missing CSRF Protection** | No tokens on forms | Cross-site request forgery attacks possible |
 | **5** | **Session Fixation** | No session regeneration on login | Attackers can hijack user sessions |
 
-### How to Test These Vulnerabilities
+5. How to Test These Vulnerabilities
 
 | Vulnerability | Test on Vulnerable-code branch | Expected Result |
 |---------------|-------------------------------|-----------------|
@@ -63,7 +62,7 @@ This project is designed for **security education and assessment**. By comparing
 
 ---
 
-## 🛠️ Technology Stack
+6. Technology Stack
 
 | Component | Technology | Security Purpose |
 |-----------|------------|------------------|
@@ -76,7 +75,7 @@ This project is designed for **security education and assessment**. By comparing
 
 ---
 
-## 📥 Installation
+7. Installation
 
 ### Prerequisites
 - Python 3.8+
