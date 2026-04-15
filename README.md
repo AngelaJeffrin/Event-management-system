@@ -8,7 +8,7 @@
 
 This is a secure web application for managing events with role-based access control. The project demonstrates 5 critical security vulnerabilities and their fixes across two Git branches. Built with Flask (Python), MySQL database, and bcrypt for password hashing.
 
-**GitHub Repository:** https://github.com/YOUR_USERNAME/event-management-system
+**GitHub Repository:** https://github.com/AngelaJeffrin/event-management-system
 
 | Branch | Purpose | Security Status |
 |--------|---------|-----------------|
@@ -29,8 +29,6 @@ The application supports full CRUD operations (Create, Read, Update, Delete) for
 
 **Default Login Credentials (both branches):**
 - Admin: `admin` / `admin123`
-- Organizer: `organizer1` / `organizer123`
-- User: `user1` / `user123`
 
 ---
 
